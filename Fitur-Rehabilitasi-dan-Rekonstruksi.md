@@ -6,13 +6,13 @@ pada wilayah pasca bencana dengan sasaran utama untuk normalisasi atau berjalann
 pemerintahan dan kehidupan masyarakat pada wilayah pascabencana.
 
 2. Rehabilitasi dilakukan melalui kegiatan 
-* perbaikan lingkungan daerah bencana; 
-* perbaikan prasarana dan sarana umum;
-* pemberian bantuan perbaikan rumah masyarakat;
-* pemulihan sosial psikologis; 
-* pelayanan kesehatan;
-* rekonsiliasi dan resolusi konflik; 
-* pemulihan sosial ekonomi budaya; 
-* pemulihan keamanan dan ketertiban;
-* pemulihan fungsi pemerintahan; dan
-* pemulihan fungsi pelayanan publik.
+ * perbaikan lingkungan daerah bencana; 
+ * perbaikan prasarana dan sarana umum;
+ * pemberian bantuan perbaikan rumah masyarakat;
+ * pemulihan sosial psikologis; 
+ * pelayanan kesehatan;
+ * rekonsiliasi dan resolusi konflik; 
+ * pemulihan sosial ekonomi budaya; 
+ * pemulihan keamanan dan ketertiban;
+ * pemulihan fungsi pemerintahan; dan
+ * pemulihan fungsi pelayanan publik.
