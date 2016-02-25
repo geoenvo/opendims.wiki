@@ -1,6 +1,7 @@
 # Dasar Undang-undang
 
 Berikut merupakan poin-poin penting UU terkait Rehab-Rekon:
+
 1. Rehabilitasi adalah perbaikan dan pemulihan semua aspek pelayanan publik atau masyarakat sampai tingkat yang memadai
 pada wilayah pasca bencana dengan sasaran utama untuk normalisasi atau berjalannya secara wajar semua aspek 
 pemerintahan dan kehidupan masyarakat pada wilayah pascabencana.
