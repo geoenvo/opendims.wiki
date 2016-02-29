@@ -61,7 +61,7 @@
     workon opendims
     npm install -g bower
 
-#\ Configure local_settings.py and run initial migration
+#\ Configure local_settings.py and run initial migration (install database tables)
 
     cd opendims
     cp settings/local_settings.py.example settings/local_settings.py
@@ -73,6 +73,11 @@
     
     python manage.py bower install
     python manage.py collectstatic
+
+\# Load default Open-DiMS data
+
+    python manage.py loaddata reports/fixtures/reports_source.json
+    python manage.py loaddata reports/fixtures/reports_disaster.json
     
 #\ Create geolevels database and populate Open-DiMS Geolevels app
     

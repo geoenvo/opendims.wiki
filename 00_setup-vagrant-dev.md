@@ -40,6 +40,11 @@
     python manage.py bower install
     python manage.py collectstatic
 
+\# Load default Open-DiMS data
+
+    python manage.py loaddata reports/fixtures/reports_source.json
+    python manage.py loaddata reports/fixtures/reports_disaster.json
+
 #\ Create geolevels database and populate Open-DiMS Geolevels app
     
     sudo -u postgres psql --command="CREATE DATABASE geolevels WITH OWNER vagrant;"
