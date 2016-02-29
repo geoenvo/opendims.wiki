@@ -1,3 +1,5 @@
+`v0.2 last update 29 Feb 2016`
+
 \# install virtualbox 4.3.36-105129 https://www.virtualbox.org/wiki/Download_Old_Builds_4_3
 
 \# install vagrant 1.8.1 https://www.vagrantup.com/downloads.html
@@ -23,21 +25,30 @@
 
 \# wait until provisioning completes
 
-\# ssh to the vm and activate the opendims virtual env
+\# ssh to the vm and activate the opendims virtualenv
 
     vagrant ssh
     workon opendims
-    cdvirtualenv
-    cd src
-    ls
+    cd opendims/opendims
 
-\# if opendims project dir does not exist run: python django-admin.py startproject
-
-    cd opendims
-
-\# run initial migration
+\# run initial migration (install database tables)
 
     python manage.py migrate
+
+\# Collect static files
+
+    python manage.py bower install
+    python manage.py collectstatic
+
+#\ Create geolevels database and populate Open-DiMS Geolevels app
+    
+    sudo -u postgres psql --command="CREATE DATABASE geolevels WITH OWNER vagrant;"
+    sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE geolevels TO vagrant;"
+    sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" geolevels
+    pg_restore --host localhost --port 5432 --username "vagrant" --dbname "geolevels" --no-password  --verbose "*.backup"
+    # Adjust database connection settings if necessary
+    nano populate_geolevels.py
+    python manage.py populate_geolevels.py
 
 \# create the superuser account
 
@@ -46,5 +57,7 @@
 \# test by running the development server
 
     python manage.py runserver 0.0.0.0:8000
+    or
+    ../run_server.sh
 
 \# On host computer browser open http://localhost:8000
