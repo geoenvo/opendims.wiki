@@ -1,0 +1,97 @@
+`v0.1 last update 29 Feb 2016`
+
+##### Open-DiMS on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
+
+\# Add PostgreSQL repo
+    
+    sudo touch /etc/apt/sources.list.d/pgdg.list
+    echo 'deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main' | sudo tee --append /etc/apt/sources.list.d/pgdg.list > /dev/null
+    sudo apt-get update
+
+#\ Install dependencies
+    
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core
+
+#\ Install PostgreSQL with PostGIS
+    
+    sudo apt-get install -y postgresql-9.3 postgresql-contrib-9.3 postgresql-9.3-postgis-2.1
+
+#\ Install GeoDjango dependencies (GDAL, GEOS, PROJ.4)
+
+    sudo apt-get install -y binutils libgeoip1 libproj-dev gdal-bin python-gdal
+
+#\ Configure PostgreSQL for MD5 authentication
+
+    sudo cp /etc/postgresql/9.3/main/pg_hba.conf /etc/postgresql/9.3/main/pg_hba.conf.orig
+    echo 'local all all md5' | sudo tee --append /etc/postgresql/9.3/main/pg_hba.conf
+    echo 'host all all 0.0.0.0/0 md5' | sudo tee --append /etc/postgresql/9.3/main/pg_hba.conf
+    
+    sudo cp /etc/postgresql/9.3/main/postgresql.conf /etc/postgresql/9.3/main/postgresql.conf.orig
+    echo "listen_addresses = '*'" | sudo tee --append /etc/postgresql/9.3/main/postgresql.conf
+    
+    sudo service postgresql restart
+
+#\ Create Open-DiMS database with PostGIS enabled and assigned to new role (adjust postgrespassword and dbpassword)
+    
+    sudo -u postgres psql --command="ALTER USER postgres WITH PASSWORD 'postgrespassword';"
+    sudo -u postgres psql --command="CREATE ROLE opendims LOGIN PASSWORD 'dbpassword' NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION;"
+    sudo -u postgres psql --command="CREATE DATABASE opendims WITH OWNER opendims;"
+    sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE opendims TO opendims;"
+    sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" opendims
+
+#\ Install and enable virtualenvwrapper
+
+    cd ~
+    sudo pip install virtualenv virtualenvwrapper
+    echo 'export WORKON_HOME=$HOME/.virtualenvs' | tee --append ~/.bashrc
+    echo 'source /usr/local/bin/virtualenvwrapper.sh' | tee --append ~/.bashrc
+    source .bashrc
+
+#\ Create and activate Open-DiMS virtualenv
+
+    mkvirtualenv --no-site-packages opendims
+    workon opendims
+
+#\ Clone repo and install Open-DiMS requirements
+
+    git clone https://github.com/geoenvo/opendims.git
+    cd opendims
+    pip install -r requirements.txt
+    nodeenv -p --prebuilt
+    workon opendims
+    npm install -g bower
+
+#\ Configure local_settings.py and run initial migration
+
+    cd opendims
+    cp settings/local_settings.py.example settings/local_settings.py
+    # Adjust DATABASE connection settings
+    nano settings/local_settings.py
+    python manage.py migrate
+
+#\ Collect static files
+    
+    python manage.py bower install
+    python manage.py collectstatic
+    
+#\ Create geolevels database and populate Open-DiMS Geolevels app
+    
+    sudo -u postgres psql --command="CREATE DATABASE geolevels WITH OWNER opendims;"
+    sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE geolevels TO opendims;"
+    sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" geolevels
+    pg_restore --host localhost --port 5432 --username "opendims" --dbname "geolevels" --no-password  --verbose "*.backup"
+    # Adjust database connection settings if necessary
+    nano populate_geolevels.py
+    python manage.py populate_geolevels.py
+
+\# create the superuser account
+
+    python manage.py createsuperuser
+
+\# test by running the development server
+
+    python manage.py runserver 0.0.0.0:8000
+    or
+    ../run_server.sh
+
+\# On browser open http://SERVERIP:8000
