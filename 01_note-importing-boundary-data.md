@@ -8,9 +8,11 @@
 
 \# Rebuilding Open-DiMS database from scratch (must have geolevels database prepared from previous step):
 
+    \# on host git bash shell
+    git pull origin master # pull the latest commit that requires rebuilding db
+    \# ssh to Vagrant VM
     workon opendims
     cd ~/opendims/opendims
-    git pull origin master # pull the latest commit that requires rebuilding db
     sudo -u postgres psql --command="DROP DATABASE IF EXISTS opendims;"
     sudo -u postgres psql --command="CREATE DATABASE opendims WITH OWNER vagrant;"
     sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE opendims TO vagrant;"
