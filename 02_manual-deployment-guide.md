@@ -76,8 +76,8 @@
 
 \# Load default Open-DiMS data
 
-    python manage.py loaddata reports/fixtures/reports_source.json
-    python manage.py loaddata reports/fixtures/reports_disaster.json
+    python manage.py loaddata reports/fixtures/*.json
+    python manage.py loaddata common/fixtures/*.json
     
 \# Create geolevels database and populate Open-DiMS Geolevels app
     
