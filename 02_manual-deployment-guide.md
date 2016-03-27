@@ -1,4 +1,4 @@
-`v0.1 last update 29 Feb 2016`
+`v0.1 last update 27 Mar 2016`
 
 ##### Open-DiMS on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
 
@@ -10,7 +10,7 @@
 
 \# Install dependencies
     
-    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev
 
 \# Install PostgreSQL with PostGIS
     
@@ -54,6 +54,7 @@
 
 \# Clone repo and install Open-DiMS requirements
 
+    cd ~
     git clone https://github.com/geoenvo/opendims.git
     cd opendims
     pip install -r requirements.txt
@@ -65,8 +66,10 @@
 
     cd opendims
     cp settings/local_settings.py.example settings/local_settings.py
-    # Adjust DATABASE connection settings
+    
+    # Adjust DATABASE connection settings using the opendims database
     nano settings/local_settings.py
+    
     python manage.py migrate
 
 \# Collect static files
@@ -84,9 +87,13 @@
     sudo -u postgres psql --command="CREATE DATABASE geolevels WITH OWNER opendims;"
     sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE geolevels TO opendims;"
     sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" geolevels
-    pg_restore --host localhost --port 5432 --username "opendims" --dbname "geolevels" --no-password  --verbose "*.backup"
-    # Adjust database connection settings if necessary
+    
+    # Restore all .backup files to geolevels database with pgadmin client or pg_restore
+    pg_restore --host localhost --port 5432 --username "opendims" --dbname "geolevels" --password  --verbose "*.backup"
+    
+    # Adjust database connection settings using the opendims database
     nano populate_geolevels.py
+    
     python manage.py populate_geolevels.py
 
 \# create the superuser account

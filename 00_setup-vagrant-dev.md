@@ -1,4 +1,4 @@
-`v0.2 last update 10 Mar 2016`
+`v0.2 last update 27 Mar 2016`
 
 \# install virtualbox 4.3.36-105129 https://www.virtualbox.org/wiki/Download_Old_Builds_4_3
 
@@ -47,13 +47,12 @@
 
 \# Create geolevels database and populate Open-DiMS Geolevels app
     
-    sudo -u postgres psql --command="CREATE DATABASE geolevels WITH OWNER vagrant;"
-    sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE geolevels TO vagrant;"
-    sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" geolevels
-    # Restore all .backup files to geolevels database with pgadmin or pg_restore
-    pg_restore --host localhost --port 5432 --username "vagrant" --dbname "geolevels" --no-password  --verbose "*.backup"
+    # Restore all .backup files to geolevels database with pgadmin client or pg_restore
+    # pg_restore --host localhost --port 5432 --username "vagrant" --dbname "geolevels" --password  --verbose "*.backup"
+    
     # Adjust database connection settings if necessary
     # nano populate_geolevels.py
+    
     python manage.py populate_geolevels.py
 
 \# Create the superuser account
