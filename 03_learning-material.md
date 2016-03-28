@@ -7,3 +7,4 @@
 * http://www.tutorialspoint.com/python/python_reg_expressions.htm
 * http://google.github.io/styleguide/pyguide.html
 * http://leafletjs.com/examples.html
+* http://rogerdudler.github.io/git-guide/
