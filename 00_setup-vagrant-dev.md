@@ -53,7 +53,7 @@
     # Adjust database connection settings if necessary
     # nano populate_geolevels.py
     
-    python manage.py populate_geolevels.py
+    python populate_geolevels.py
 
 \# Create the superuser account
 

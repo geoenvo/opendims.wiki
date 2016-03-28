@@ -94,7 +94,7 @@
     # Adjust database connection settings using the opendims database
     nano populate_geolevels.py
     
-    python manage.py populate_geolevels.py
+    python populate_geolevels.py
 
 \# create the superuser account
 
