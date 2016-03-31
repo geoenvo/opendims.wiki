@@ -6,11 +6,12 @@
     
     sudo touch /etc/apt/sources.list.d/pgdg.list
     echo 'deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main' | sudo tee --append /etc/apt/sources.list.d/pgdg.list > /dev/null
+    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
     sudo apt-get update
 
 \# Install dependencies
     
-    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev apache2 libapache2-mod-wsgi
 
 \# Install PostgreSQL with PostGIS
     
@@ -65,10 +66,12 @@
 \# Configure local_settings.py and run initial migration (install database tables)
 
     cd opendims
-    cp settings/local_settings.py.example settings/local_settings.py
+    cp opendims/settings/production.py.example opendims/settings/production.py
     
     # Adjust DATABASE connection settings using the opendims database
-    nano settings/local_settings.py
+    # Enter new SECRET_KEY value using http://www.miniwebtool.com/django-secret-key-generator/
+    # Enter default email settings
+    vi opendims/settings/production.py
     
     python manage.py migrate
 
@@ -89,10 +92,10 @@
     sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" geolevels
     
     # Restore all .backup files to geolevels database with pgadmin client or pg_restore
-    pg_restore --host localhost --port 5432 --username "opendims" --dbname "geolevels" --password  --verbose "*.backup"
+    pg_restore --host localhost --port 5432 --username "opendims" --dbname "geolevels" --password  --verbose boundary_prov.backup boundary_kab.backup boundary_kec.backup boundary_kel.backup boundary_rw.backup 
     
-    # Adjust database connection settings using the opendims database
-    nano populate_geolevels.py
+    # Adjust database connection settings to use the opendims database
+    vi populate_geolevels.py
     
     python populate_geolevels.py
 
@@ -105,5 +108,33 @@
     python manage.py runserver 0.0.0.0:8000
     or
     ../run_server.sh
+    # Press ctrl-c to kill server
 
 \# On browser open http://SERVERIP:8000
+
+\# Configure apache web server (replace "user" in path with the actual user on the server)
+
+    sudo vi /etc/apache2/sites-available/000-default.conf
+        <VirtualHost *:80>
+            . . .
+
+            Alias /static /home/user/opendims/opendims/static
+            <Directory /home/user/opendims/opendims/static>
+                Require all granted
+            </Directory>
+
+            <Directory /home/user/opendims/opendims/opendims>
+                <Files wsgi.py>
+                    Require all granted
+                </Files>
+            </Directory>
+
+            WSGIDaemonProcess opendims python-path=/home/user/opendims/opendims:/home/user/.virtualenvs/opendims/lib/python2.7/site-packages
+            WSGIProcessGroup opendims
+            WSGIScriptAlias / /home/user/opendims/opendims/opendims/wsgi.py
+        </VirtualHost>
+    sudo service apache2 restart
+
+\# On browser open http://SERVERIP
+
+\# Done!
