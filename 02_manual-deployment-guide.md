@@ -118,11 +118,19 @@
         <VirtualHost *:80>
             . . .
 
+            Alias /robots.txt /home/user/opendims/opendims/static/robots.txt
+            Alias /favicon.ico /home/user/opendims/opendims/static/favicon.ico
+            
             Alias /static /home/user/opendims/opendims/static
             <Directory /home/user/opendims/opendims/static>
                 Require all granted
             </Directory>
-
+            
+            Alias /uploaded /home/user/opendims/opendims/uploaded
+            <Directory /home/user/opendims/opendims/uploaded>
+                Require all granted
+            </Directory>
+            
             <Directory /home/user/opendims/opendims/opendims>
                 <Files wsgi.py>
                     Require all granted
