@@ -63,7 +63,7 @@
     workon opendims
     npm install -g bower
 
-\# Configure local_settings.py and run initial migration (install database tables)
+\# Configure local_settings.py or production.py and run initial migration (install database tables)
 
     cd opendims
     cp opendims/settings/production.py.example opendims/settings/production.py
