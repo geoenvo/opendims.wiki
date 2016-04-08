@@ -130,6 +130,7 @@
             Alias /uploaded /home/user/opendims/opendims/uploaded
             <Directory /home/user/opendims/opendims/uploaded>
                 Require all granted
+                LimitRequestBody 10485760
             </Directory>
             
             <Directory /home/user/opendims/opendims/opendims>
