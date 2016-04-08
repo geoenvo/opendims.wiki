@@ -19,7 +19,7 @@
     sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" opendims
     python manage.py migrate # Install migrations
     python manage.py loaddata reports/fixtures/*.json # populate Source and Disaster tables
-    python manage.py loaddata waterlevel/fixtures/waterlevel_watergate.json # populate watergate tables
+    python manage.py loaddata waterlevel/fixtures/*.json # populate WaterGate tables
     python manage.py loaddata common/fixtures/*.json # set default sites domain to localhost
     python populate_geolevels.py
     python manage.py createsuperuser # admin admin123
