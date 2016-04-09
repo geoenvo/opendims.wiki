@@ -56,6 +56,8 @@
 \# Clone repo and install Open-DiMS requirements
 
     cd ~
+    mkdir www
+    cd www
     git clone https://github.com/geoenvo/opendims.git
     cd opendims
     pip install -r requirements.txt
@@ -68,6 +70,7 @@
     cd opendims
     cp opendims/settings/production.py.example opendims/settings/production.py
     
+    # Set ALLOWED_HOSTS with the site's domain name
     # Adjust DATABASE connection settings using the opendims database
     # Enter new SECRET_KEY value using http://www.miniwebtool.com/django-secret-key-generator/
     # Enter default email settings
@@ -111,40 +114,51 @@
     ../run_server.sh
     # Press ctrl-c to kill server
 
-\# On browser open http://SERVERIP:8000
+\# On browser open http://SERVERADDRESS:8000
 
 \# Configure apache web server (replace "user" in path with the actual user on the server)
 
-    sudo vi /etc/apache2/sites-available/000-default.conf
+    sudo vi /etc/apache2/sites-available/opendims.conf
         <VirtualHost *:80>
-            . . .
+            ServerAdmin webmaster@localhost
+            # ServerName  example.com
+            # ServerAlias www.example.com
 
-            Alias /robots.txt /home/user/opendims/opendims/static/robots.txt
-            Alias /favicon.ico /home/user/opendims/opendims/static/favicon.ico
+            Alias /robots.txt /home/user/www/opendims/opendims/static/robots.txt
+            Alias /favicon.ico /home/user/www/opendims/opendims/static/favicon.ico
             
-            Alias /static /home/user/opendims/opendims/static
-            <Directory /home/user/opendims/opendims/static>
+            Alias /static /home/user/www/opendims/opendims/static
+            <Directory /home/user/www/opendims/opendims/static>
                 Require all granted
             </Directory>
             
-            Alias /uploaded /home/user/opendims/opendims/uploaded
-            <Directory /home/user/opendims/opendims/uploaded>
+            Alias /uploaded /home/user/www/opendims/opendims/uploaded
+            <Directory /home/user/www/opendims/opendims/uploaded>
                 Require all granted
                 LimitRequestBody 10485760
             </Directory>
             
-            <Directory /home/user/opendims/opendims/opendims>
+            <Directory /home/user/www/opendims/opendims/opendims>
                 <Files wsgi.py>
                     Require all granted
                 </Files>
             </Directory>
+            
+            ErrorLog /home/user/www/logs/opendims_error.log
+            CustomLog /home/user/www/logs/opendims_access.log combined
 
-            WSGIDaemonProcess opendims python-path=/home/user/opendims/opendims:/home/user/.virtualenvs/opendims/lib/python2.7/site-packages
+            WSGIDaemonProcess opendims python-path=/home/user/www/opendims/opendims:/home/user/.virtualenvs/opendims/lib/python2.7/site-packages
             WSGIProcessGroup opendims
-            WSGIScriptAlias / /home/user/opendims/opendims/opendims/wsgi.py
+            WSGIScriptAlias / /home/user/www/opendims/opendims/opendims/wsgi.py
         </VirtualHost>
+    mkdir ~/www/logs
+    sudo gpasswd -a www-data user
+    sudo a2dissite 000-default
+    sudo a2ensite opendims
     sudo service apache2 restart
 
-\# On browser open http://SERVERIP
+\# On browser open http://SERVERADDRESS
+
+\# Change the default localhost domain at http://SERVERADDRESS/admin/sites/site/1/change/
 
 \# Done!
