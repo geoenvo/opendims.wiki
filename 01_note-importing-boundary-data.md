@@ -18,6 +18,7 @@
     sudo -u postgres psql --command="GRANT ALL PRIVILEGES ON DATABASE opendims TO vagrant;"
     sudo -u postgres psql --command="CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" opendims
     python manage.py migrate # Install migrations
+    python manage.py loaddata geolevels/fixtures/*.json # populate additional Province and City
     python manage.py loaddata reports/fixtures/*.json # populate Source and Disaster tables
     python manage.py loaddata waterlevel/fixtures/*.json # populate WaterGate tables
     python manage.py loaddata common/fixtures/*.json # set default sites domain to localhost
