@@ -11,7 +11,7 @@
 
 \# Install dependencies
     
-    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev apache2 libapache2-mod-wsgi
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev libfreetype6-dev libz-dev libjpeg-dev apache2 libapache2-mod-wsgi
 
 \# Install PostgreSQL with PostGIS
     
