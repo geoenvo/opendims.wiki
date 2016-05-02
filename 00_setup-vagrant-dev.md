@@ -46,6 +46,7 @@
     python manage.py loaddata reports/fixtures/*.json
     python manage.py loaddata waterlevel/fixtures/*.json
     python manage.py loaddata common/fixtures/*.json
+    python manage.py loaddata website/fixtures/*.json
 
 \# Create geolevels database and populate Open-DiMS Geolevels app
     

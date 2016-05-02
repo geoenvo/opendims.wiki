@@ -22,6 +22,7 @@
     python manage.py loaddata reports/fixtures/*.json # populate Source and Disaster tables
     python manage.py loaddata waterlevel/fixtures/*.json # populate WaterGate tables
     python manage.py loaddata common/fixtures/*.json # set default sites domain to localhost
+    python manage.py loaddata website/fixtures/*.json # import default categories
     python populate_geolevels.py
     python manage.py createsuperuser # admin admin123
     ../run_server.sh
