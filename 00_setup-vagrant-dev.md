@@ -63,6 +63,10 @@
     python manage.py createsuperuser
     # admin admin123
 
+\# Enable Django crontab jobs
+
+    python manage.py crontab add
+
 \# Test by running the development server
 
     python manage.py runserver 0.0.0.0:8000

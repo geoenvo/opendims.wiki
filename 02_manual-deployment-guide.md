@@ -109,6 +109,10 @@
 
     python manage.py createsuperuser
 
+\# Enable Django crontab jobs
+
+    python manage.py crontab add
+
 \# test by running the development server
 
     python manage.py runserver 0.0.0.0:8000
