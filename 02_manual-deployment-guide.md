@@ -64,6 +64,8 @@
     nodeenv -p --prebuilt
     workon opendims
     npm install -g bower
+    npm install -g phantomjs-prebuilt@2.1.7
+    npm install -g casperjs@1.1.1
 
 \# Configure local_settings.py or production.py and run initial migration (install database tables)
 
