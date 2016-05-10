@@ -11,7 +11,7 @@
 
 \# Install dependencies
     
-    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties git-core libjpeg8-dev libfreetype6-dev libz-dev libjpeg-dev apache2 libapache2-mod-wsgi
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties software-properties-common git-core libjpeg8-dev libfreetype6-dev libz-dev libjpeg-dev apache2 libapache2-mod-wsgi
 
 \# Install PostgreSQL with PostGIS
     
@@ -56,6 +56,11 @@
 \# Clone repo and install Open-DiMS requirements
 
     cd ~
+    sudo add-apt-repository ppa:chris-lea/node.js
+    sudo apt-get update
+    sudo apt-get install nodejs
+    sudo npm install -g phantomjs-prebuilt@2.1.7
+    sudo npm install -g casperjs@1.1.1
     mkdir www
     cd www
     git clone https://github.com/geoenvo/opendims.git
@@ -64,8 +69,6 @@
     nodeenv -p --prebuilt
     workon opendims
     npm install -g bower@1.7.7
-    npm install -g phantomjs-prebuilt@2.1.7
-    npm install -g casperjs@1.1.1
 
 \# Configure local_settings.py or production.py and run initial migration (install database tables)
 
