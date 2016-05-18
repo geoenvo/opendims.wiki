@@ -92,6 +92,7 @@
 
     python manage.py loaddata geolevels/fixtures/*.json
     python manage.py loaddata reports/fixtures/*.json
+    python manage.py loaddata reportaggregator/fixtures/*.json
     python manage.py loaddata waterlevel/fixtures/*.json
     python manage.py loaddata common/fixtures/*.json
     python manage.py loaddata website/fixtures/*.json
