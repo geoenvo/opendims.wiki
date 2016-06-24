@@ -170,6 +170,12 @@
     sudo a2ensite opendims
     sudo service apache2 restart
 
+\# Run the rq workers using supervisord
+
+    # cd to directory with supervisord-rq.conf.example file
+    mv supervisord-rq.conf.example supervisord-rq.conf
+    supervisord -n -c supervisord-rq.conf
+
 \# On browser open http://SERVERADDRESS
 
 \# Change the default localhost domain at http://SERVERADDRESS/admin/sites/site/1/change/

@@ -75,4 +75,10 @@
     or
     ../run_server.sh
 
+\# Or run using supervisord
+
+    # cd to directory with supervisord.conf.example file
+    mv supervisord.conf.example supervisord.conf
+    supervisord -n -c supervisord.conf
+
 \# Finally, on host computer browser open http://localhost:8000
