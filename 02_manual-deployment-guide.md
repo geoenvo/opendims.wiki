@@ -174,7 +174,12 @@
 
     # cd to directory with supervisord-rq.conf.example file
     mv supervisord-rq.conf.example supervisord-rq.conf
+    vi supervisord-rq.conf
+    # edit directory, environment, user for [program:rqscheduler] and [program:rqworker]
+    # run supervisord in opendims screen session
+    screen -S opendims
     supervisord -n -c supervisord-rq.conf
+    # exit screen session by pressing: ctrl-A and then press d key
 
 \# On browser open http://SERVERADDRESS
 
