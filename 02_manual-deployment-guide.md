@@ -1,4 +1,4 @@
-`v0.1 last update 27 Mar 2016`
+`v0.1 last update 11 Nov 2016`
 
 ##### Open-DiMS on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
 
@@ -11,7 +11,7 @@
 
 \# Install dependencies
     
-    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties software-properties-common git-core libjpeg8-dev libfreetype6-dev libz-dev libjpeg-dev apache2 libapache2-mod-wsgi gettext
+    sudo apt-get install -y build-essential python-pip python-dev libpq-dev python-software-properties software-properties-common git-core libjpeg8-dev libfreetype6-dev libz-dev libjpeg-dev apache2 libapache2-mod-wsgi gettext redis-server
 
 \# Install PostgreSQL with PostGIS
     
