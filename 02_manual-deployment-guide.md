@@ -178,6 +178,7 @@
     # edit directory, environment, user for [program:rqscheduler] and [program:rqworker]
     # run supervisord in opendims screen session
     screen -S opendims
+    workon opendims
     supervisord -n -c supervisord-rq.conf
     # exit screen session by pressing: ctrl-A and then press d key
 
