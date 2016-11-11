@@ -180,6 +180,7 @@
     screen -S opendims
     workon opendims
     supervisord -n -c supervisord-rq.conf
+        or run script: ./run_supervisord-rq.sh
     # exit screen session by pressing: ctrl-A and then press d key
 
 \# On browser open http://SERVERADDRESS
