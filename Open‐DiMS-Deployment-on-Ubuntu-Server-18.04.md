@@ -459,7 +459,7 @@ screen -S workers
 ./run_supervisord-rq.sh
 # exit screen session by pressing: ctrl-A and then press d key
 
-# Add crontab entry for supervisord-rq.sh, runserver.sh
+# Add crontab entry for supervisord-rq.sh
 crontab -e
     @reboot /home/user/www/opendims/run_supervisord-rq.sh
 
